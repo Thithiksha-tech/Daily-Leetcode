@@ -1,56 +1,42 @@
 class Solution {
     public boolean canFinish(int n, int[][] pre) {
-        @SuppressWarnings("unchecked")
-        ArrayList<Integer>[] g=new ArrayList[n+1];
-        for(int i=0;i<n;i++){
-            g[i]=new ArrayList<>();
-
-        }
+        int len=pre.length;
         int[] indeg=new int[n];
-        for(int i=0;i<pre.length;i++){
+        int[][] g=new int[n][n];
+
+        ArrayList<Integer> ans=new ArrayList<>();
+        for(int i=0;i<len;i++){
             int u=pre[i][0];
             int v=pre[i][1];
-            g[v].add(u);
-            indeg[u]++;
+            indeg[v]++;
+            g[u][v]=1;
+
         }
         Queue<Integer> q=new LinkedList<>();
-        int start=0;
-        boolean[] vis=new boolean[n];
-        boolean f=true;
         for(int i=0;i<n;i++){
             if(indeg[i]==0){
                 q.add(i);
-                f=false;
-                vis[i]=true;
+            
                 
             }
         }
-        
         while(!q.isEmpty()){
             int cur=q.poll();
-            
-            for(int x:g[cur]){
-                indeg[x]--;
-                if(!vis[x]&&indeg[x]==0){
-                    q.add(x);
-                    vis[x]=true;
-                    
+            ans.add(cur);
+            for(int v=0;v<n;v++){
+                if(g[cur][v]==1){
+                    indeg[v]--;
+                    if(indeg[v]==0){
+                        q.add(v);
+                      
+                    }
                 }
-                
-                
-                
             }
         }
-        boolean b=true;
-        for(int i=0;i<n;i++){
-            if(!vis[i]){
-                return false;
-            }
+        if(ans.size()==n){
+            return true;
         }
-        return true;
-        
-
-
+        return false;
         
     }
 }
