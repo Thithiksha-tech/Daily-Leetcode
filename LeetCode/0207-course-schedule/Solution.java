@@ -4,7 +4,7 @@ class Solution {
         int[] indeg=new int[n];
         int[][] g=new int[n][n];
 
-        ArrayList<Integer> ans=new ArrayList<>();
+        // ArrayList<Integer> ans=new ArrayList<>();
         for(int i=0;i<len;i++){
             int u=pre[i][0];
             int v=pre[i][1];
@@ -22,7 +22,7 @@ class Solution {
         }
         while(!q.isEmpty()){
             int cur=q.poll();
-            ans.add(cur);
+            // ans.add(cur);
             for(int v=0;v<n;v++){
                 if(g[cur][v]==1){
                     indeg[v]--;
@@ -33,10 +33,12 @@ class Solution {
                 }
             }
         }
-        if(ans.size()==n){
-            return true;
+        for(int i=0;i<n;i++){
+            if(indeg[i]!=0){
+                return false;
+            }
         }
-        return false;
+        return true;
         
     }
 }
