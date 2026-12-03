@@ -1,26 +1,24 @@
 class Solution {
-    public int[] getpos(int sq,int n){
-        int r=(sq-1)/n;
-        int c=(sq-1)%n;
+    public static int[] getpos(int box,int n){
+        int r=(box-1)/n;
+        int c=(box-1)%n;
         if(r%2==1){
             c=n-1-c;
-
         }
         r=n-1-r;
         return new int[]{r,c};
-
     }
     public int snakesAndLadders(int[][] b) {
         int n=b.length;
-        int target=b.length*b.length;
-        Queue<Integer> q=new LinkedList<>();
+        int target=n*n;
         boolean[] vis=new boolean[target+1];
+        Queue<Integer> q=new LinkedList<>();
         q.add(1);
         vis[1]=true;
         int moves=0;
-          while(!q.isEmpty()){
+        while(!q.isEmpty()){
             int size=q.size();
-            for(int k=0;k<size;k++){
+            for(int i=0;i<size;i++){
                 int cur=q.poll();
                 if(cur==target){
                     return moves;
@@ -45,5 +43,7 @@ class Solution {
             moves++;
         }
         return -1;
+        
     }
+    
 }
