@@ -1,28 +1,21 @@
 class Solution {
     public int[] nextGreaterElement(int[] nums1, int[] nums2) {
         int n=nums1.length;
-        int m=nums2.length;
+        Stack<Integer> st=new Stack<>();
         HashMap<Integer,Integer> map=new HashMap<>();
-        for(int i=0;i<m;i++){
-            int val=nums2[i];
-            for(int j=i+1;j<m;j++){
-                if(nums2[j]>val){
-                    map.put(val,nums2[j]);
-                    break;
-                }
+        for(int num:nums2){
+            while(!st.isEmpty()&&st.peek()<num){
+                map.put(st.pop(),num);
             }
+            st.push(num);
+        }
+        while(!st.isEmpty()){
+            map.put(st.pop(),-1);
         }
         for(int i=0;i<n;i++){
-            if(map.containsKey(nums1[i])){
-                nums1[i]=map.get(nums1[i]);
-            }
-            else{
-                nums1[i]=-1;
-            }
+            nums1[i]=map.get(nums1[i]);
         }
         return nums1;
-
-        
         
     }
 }
