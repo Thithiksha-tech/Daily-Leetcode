@@ -15,60 +15,38 @@
  */
 class Solution {
     static int count=0;
-    public static void dfs(TreeNode root,int t,long sum,HashSet<TreeNode> set){
+    public static void dfs(TreeNode root,long sum,HashMap<Long,Integer> map,int t){
         if(root==null){
             return;
         }
-       
         sum+=root.val;
-        if(sum==t){
-            count++;
+        long needed=sum-t;
+        if(map.containsKey(needed)){
+            count+=map.get(needed);
+
         }
+        map.put(sum,map.getOrDefault(sum,0)+1);
         
-        dfs(root.left,t,sum,set);
-        dfs(root.right,t,sum,set);
-
+        dfs(root.left,sum,map,t);
+        dfs(root.right,sum,map,t);
+        map.put(sum,map.get(sum)-1);
         
 
-        // while(root.left!=null||root.right!=null){
-        //     if(!set.contains(root.left)){
-            
-        //         dfs(root.left,t,sum,set);
-        //     }
-        //     if(!set.contains(root.right)){
-        //         dfs(root.right,t,sum,set);
-        //     }
-        // }
     }
     public int pathSum(TreeNode root, int targetSum) {
         count=0;
         if(root==null){
             return 0;
         }
+        long sum=0;
         
-        Queue<TreeNode> q=new LinkedList<>();
-        q.add(root);
-        
-        while(!q.isEmpty()){
-            TreeNode curr=q.poll();
-            
-            dfs(curr,targetSum,0L,new HashSet<>());
-
-        
-            
-            if(curr.left!=null){
-                q.add(curr.left);
-            }
-            if(curr.right!=null){
-                q.add(curr.right);
-            } 
-
-        }
-        // for(TreeNode curr:ans){
-        //     dfs(curr,targetSum,0,new HashSet<>());
-        // }
-        // // dfs(curr,targetSum,0,new HashSet<>());
+        //targetsumm approach
+        HashMap<Long,Integer> map=new HashMap<>();
+        map.put(0L,1);
+       
+        dfs(root,sum,map,targetSum);
         return count;
+
         
     }
 }
