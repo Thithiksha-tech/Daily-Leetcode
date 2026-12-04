@@ -1,23 +1,16 @@
 class Solution {
-    public static void solve(int ind,int[] nums,List<List<Integer>> ans,ArrayList<Integer> res){
-        
-        ans.add(new ArrayList<>(res));
-        for(int i=ind;i<nums.length;i++){
-        
-        
-            res.add(nums[i]);
-            solve(i+1,nums,ans,res);
-            res.remove(res.size()-1);
-            // solve(i+1,nums,ans,res);
-        }
-        
-    }
     public List<List<Integer>> subsets(int[] nums) {
-        List<List<Integer>> ans=new ArrayList<>();
-        
-        int n=nums.length;
-        solve(0,nums,ans,new ArrayList<>());
-        return ans;
-        
+        List<List<Integer>> res=new ArrayList<>();
+        for(int mask=0;mask<(1<<nums.length);mask++){
+            List<Integer> ans=new ArrayList<>();
+            for(int i=0;i<nums.length;i++){
+                if((mask&(1<<i))!=0){
+                    ans.add(nums[i]);
+                }
+            }
+            res.add(new ArrayList<>(ans));
+        }
+        return res;
     }
+    
 }
