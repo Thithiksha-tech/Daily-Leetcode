@@ -1,27 +1,26 @@
 class Solution {
-    public static List<List<Integer>> permute(int ind,int[] nums,List<List<Integer>> res,int n,ArrayList<Integer> ans,boolean[] vis){
-        if(ans.size()==n){
-            res.add(new ArrayList<>(ans));
-            return res;
+    public static void solve(int ind,int[] nums,List<List<Integer>> ans,List<Integer> res,boolean[] vis){
+        if(ind==nums.length){
+            ans.add(new ArrayList<>(res));
+            return;
         }
-        for(int i=0;i<n;i++){
+        for(int i=0;i<nums.length;i++){
             if(vis[i]){
                 continue;
             }
+            res.add(nums[i]);
             vis[i]=true;
-            ans.add(nums[i]);
-            permute(i+1,nums,res,n,ans,vis);
-            ans.remove(ans.size()-1);
+            solve(ind+1,nums,ans,res,vis);
+            res.remove(res.size()-1);
             vis[i]=false;
-            // permute(ind+1,nums,res,n,ans);
         }
-        return  res;
-        
     }
     public List<List<Integer>> permute(int[] nums) {
         List<List<Integer>> ans=new ArrayList<>();
-        int n=nums.length;
-        boolean[] vis=new boolean[n];
-        return permute(0,nums,ans,n,new ArrayList<>(),vis);
+        List<Integer> res=new ArrayList<>();
+        boolean[] vis=new boolean[nums.length];
+        solve(0,nums,ans,res,vis);
+        return ans;
+        
     }
 }
