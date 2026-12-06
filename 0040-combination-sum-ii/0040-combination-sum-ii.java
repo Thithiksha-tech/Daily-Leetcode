@@ -1,27 +1,28 @@
 class Solution {
-    static List<List<Integer>> ans=new ArrayList<>();
-    public static void solve(int[] nums,int target,int ind,ArrayList<Integer> val,int sum){
-        if(sum==target){
-            ans.add(new ArrayList<>(val));
+    public static void solve(int ind,int target,int[] nums,List<List<Integer>> ans,List<Integer> res){
+        if(target==0){
+            ans.add(new ArrayList<>(res));
             return;
         }
         for(int i=ind;i<nums.length;i++){
             if(i>ind&&nums[i]==nums[i-1]){
                 continue;
             }
-            if(sum>target){
-                return;
+            if(target>=nums[i]){
+                res.add(nums[i]);
+                solve(i+1,target-nums[i],nums,ans,res);
+                res.remove(res.size()-1);
+
             }
-            val.add(nums[i]);
-            solve(nums,target,i+1,val,sum+nums[i]);
-            val.remove(val.size()-1);
         }
     }
-    public List<List<Integer>> combinationSum2(int[] nums, int target) {
-        ans.clear();
-        Arrays.sort(nums);
-        solve(nums,target,0,new ArrayList<>(),0);
+    public List<List<Integer>> combinationSum2(int[] c, int target) {
+        Arrays.sort(c);
+        List<List<Integer>> ans=new ArrayList<>();
+        List<Integer> res=new ArrayList<>();
+        solve(0,target,c,ans,res);
         return ans;
+
         
     }
 }
