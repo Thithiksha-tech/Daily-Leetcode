@@ -1,20 +1,20 @@
 class Solution {
-    static List<List<Integer>> ans=new ArrayList<>();
-    public static void  solve(int[] nums,int ind,ArrayList<Integer> val){
-        ans.add(new ArrayList<>(val));
+    public static void solve(int ind,int[] nums,List<List<Integer>> ans,List<Integer> res){
+        ans.add(new ArrayList<>(res));
         for(int i=ind;i<nums.length;i++){
-            if(i>ind&&nums[i]==nums[i-1]){
+            if(i!=ind&&nums[i]==nums[i-1]){
                 continue;
             }
-            val.add(nums[i]);
-            solve(nums,i+1,val);
-            val.remove(val.size()-1);
+            res.add(nums[i]);
+            solve(i+1,nums,ans,res);
+            res.remove(res.size()-1);
         }
     }
     public List<List<Integer>> subsetsWithDup(int[] nums) {
-        ans.clear();
+        List<List<Integer>> ans=new ArrayList<>();
+        List<Integer> res=new ArrayList<>();
         Arrays.sort(nums);
-        solve(nums,0,new ArrayList<>());
+        solve(0,nums,ans,res);
         return ans;
         
     }
