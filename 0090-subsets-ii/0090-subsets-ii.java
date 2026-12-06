@@ -2,7 +2,7 @@ class Solution {
     public static void solve(int ind,int[] nums,List<List<Integer>> ans,List<Integer> res){
         ans.add(new ArrayList<>(res));
         for(int i=ind;i<nums.length;i++){
-            if(i!=ind&&nums[i]==nums[i-1]){
+            if(i>ind&&nums[i]==nums[i-1]){
                 continue;
             }
             res.add(nums[i]);
