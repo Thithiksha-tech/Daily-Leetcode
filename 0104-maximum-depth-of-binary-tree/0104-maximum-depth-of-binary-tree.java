@@ -16,14 +16,14 @@
 class Solution {
     public int solve(TreeNode root){
         if(root==null){
-            return 1;
+            return 0;
         }
         int left=solve(root.left);
         int right=solve(root.right);
         return 1+Math.max(left,right);
     }
     public int maxDepth(TreeNode root) {
-        return solve(root)-1;
+        return solve(root);
         
     }
 }
