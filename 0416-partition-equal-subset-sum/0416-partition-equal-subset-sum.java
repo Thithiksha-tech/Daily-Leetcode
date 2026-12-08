@@ -1,35 +1,46 @@
 class Solution {
-    
+    // public boolean solve(int ind,int[] nums,int target){
+    //     if(target==0){
+    //         return true;
+    //     }
+    //     if(ind>nums.length||target<0){
+    //         return false;
+    //     }
+    //     for(int i=ind;i<nums.length;i++){
+    //         if(nums[i]<=target){
+    //             if(solve(i+1,nums,target-nums[i])){
+    //                 return true;
+    //             }
+    //         }
+    //     }
+    //     return false;
+    // }
     public boolean canPartition(int[] nums) {
+        int sum=0;
         int n=nums.length;
-        int tot=0;
-        for(int x:nums){
-            tot+=x;
+        for(int i=0;i<nums.length;i++){
+            sum+=nums[i];
         }
-        if(tot%2!=0){
+        if(sum%2!=0){
             return false;
         }
-        int target=tot/2;
+        int target=sum/2;
         boolean[][] dp=new boolean[n+1][target+1];
-        //So when idx == n:
+        dp[0][0]=true;
+        for(int i=1;i<=n;i++){
+            for(int j=1;j<=target;j++){
 
-        //target 0 → true
-        //everything else → false
-        //dp[index][target]
-        dp[n][0]=true;
-        for(int idx=n-1;idx>=0;idx--){
-            for(int sum=0;sum<=target;sum++){
-                boolean np=dp[idx+1][sum];
+                boolean nonpick=dp[i-1][j];
                 boolean pick=false;
-                if(nums[idx]<=sum){
-                    pick=dp[idx+1][sum-nums[idx]];
-
+                if(nums[i-1]<=j){
+                    pick=dp[i-1][j-nums[i-1]];
                 }
-                dp[idx][sum]=pick||np;
+                dp[i][j]=nonpick||pick;
             }
         }
-        return dp[0][target];
+        return dp[n][target];
         
+
         
     }
 }
