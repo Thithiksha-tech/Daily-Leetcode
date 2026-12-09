@@ -1,40 +1,47 @@
 class Solution {
-    public int ladderLength(String beginWord, String endWord, List<String> wordList) {
-        Set<String> set=new HashSet<>();
-        for(String s:wordList){
-            set.add(s);
-        }
-        if(!set.contains(endWord)){
-            return 0;
-        }
+    public int ladderLength(String st, String ed, List<String> words) {
         Queue<String> q=new LinkedList<>();
-        q.add(beginWord);
-        int steps=1;
+        Set<String> set=new HashSet<>();
+        q.add(st);
+        set.add(st);
+        // if(!words.contains(ed)){
+        //     return 0;
+        // }
+        HashSet<String> w=new HashSet<>();
+        for(String s:words){
+            w.add(s);
+        }
+        int moves=1;
         while(!q.isEmpty()){
             int size=q.size();
-            for(int j=0;j<size;j++){
-                String word=q.poll();
-                if(word.equals(endWord)){
-                    return steps;
+            for(int k=0;k<size;k++){
+                String cur=q.poll();
+                if(cur.equals(ed)){
+                    return moves;
                 }
-                char[] ch=word.toCharArray();
-                for(int i=0;i<ch.length;i++){
-                    char ori=ch[i];
+                char[] ch=cur.toCharArray();
+                for(int i=0;i<cur.length();i++){
+                    char chr=cur.charAt(i);
                     for(char c='a';c<='z';c++){
-                        ch[i]=c;
-                        String next=new String(ch);
-                        if(set.contains(next)){
-                            q.add(next);
-                            set.remove(next);
+                      
+                        if(ch[i]==c){
+                            continue;
                         }
+                        ch[i]=c;
+                        String newstr=new String(ch);
+                        if(w.contains(newstr)&&!set.contains(newstr)){
+                            q.add(newstr);
+                            set.add(newstr);
+                        }
+                  
                     }
-                    ch[i]=ori;
+                    ch[i]=chr;
+                    
                 }
-                
             }
-            steps++;
-            
+            moves++;
         }
         return 0;
+        
     }
 }
